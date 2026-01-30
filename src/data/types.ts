@@ -93,17 +93,26 @@ export interface BusRequest {
   requesterId: string;
   requesterName: string;
   requesterRole: 'teacher' | 'staff';
+  requesterPosition?: string;
+  requesterDepartment?: string;
+  mobileNumber?: string;
   purpose: string;
+  reason?: string;
+  transportType?: 'bus' | 'van' | 'car' | 'ambulance' | 'other';
   date: string;
   startTime: string;
   endTime: string;
-  pickupLocation: string;
+  startingPlace: string;
   destination: string;
+  duration?: string; // e.g., "1 day" or "6 hours"
+  memorialNumber?: string;
   expectedPassengers: number;
   status: 'pending' | 'approved' | 'rejected' | 'completed';
+  requestDate?: string; // date when requisition was made
+  requestTime?: string;
   assignedBusId?: string;
   assignedDriverId?: string;
   adminNotes?: string;
   createdAt: Date;
   updatedAt: Date;
-}
+} 

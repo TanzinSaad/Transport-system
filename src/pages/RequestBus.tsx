@@ -25,17 +25,29 @@ const RequestBus = () => {
   const { user } = useAuth();
   const { toast } = useToast();
   
+  const today = new Date();
+
   const [requests, setRequests] = useState<BusRequest[]>(
     initialRequests.filter(r => r.requesterId === user?.id)
   );
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [formData, setFormData] = useState({
+    requesterName: '',
+    requesterPosition: '',
+    requesterDepartment: '',
+    mobileNumber: '',
+    reason: '',
+    transportType: '',
+    destination: '',
+    duration: '',
+    memorialNumber: '',
+    startingPlace: '',
+    requestDate: '',
+    requestTime: '',
     purpose: '',
     date: '',
     startTime: '',
     endTime: '',
-    pickupLocation: '',
-    destination: '',
     expectedPassengers: '',
   });
 
@@ -45,15 +57,24 @@ const RequestBus = () => {
     const newRequest: BusRequest = {
       id: `breq${Date.now()}`,
       requesterId: user?.id || '',
-      requesterName: user?.fullName || '',
+      requesterName: formData.requesterName || user?.fullName || '',
       requesterRole: user?.role as 'teacher' | 'staff',
+      requesterPosition: formData.requesterPosition,
+      requesterDepartment: formData.requesterDepartment,
+      mobileNumber: formData.mobileNumber,
       purpose: formData.purpose,
+      reason: formData.reason,
+      transportType: formData.transportType as any,
       date: formData.date,
       startTime: formData.startTime,
       endTime: formData.endTime,
-      pickupLocation: formData.pickupLocation,
+      startingPlace: formData.startingPlace,
       destination: formData.destination,
-      expectedPassengers: parseInt(formData.expectedPassengers),
+      duration: formData.duration,
+      memorialNumber: formData.memorialNumber,
+      requestDate: formData.requestDate,
+      requestTime: formData.requestTime,
+      expectedPassengers: parseInt(formData.expectedPassengers) || 0,
       status: 'pending',
       createdAt: new Date(),
       updatedAt: new Date(),
@@ -62,12 +83,22 @@ const RequestBus = () => {
     setRequests([newRequest, ...requests]);
     setIsDialogOpen(false);
     setFormData({
+      requesterName: '',
+      requesterPosition: '',
+      requesterDepartment: '',
+      mobileNumber: '',
+      reason: '',
+      transportType: '',
+      destination: '',
+      duration: '',
+      memorialNumber: '',
+      startingPlace: '',
+      requestDate: '',
+      requestTime: '',
       purpose: '',
       date: '',
       startTime: '',
       endTime: '',
-      pickupLocation: '',
-      destination: '',
       expectedPassengers: '',
     });
     
@@ -164,6 +195,162 @@ const RequestBus = () => {
                 </DialogDescription>
               </DialogHeader>
               <form onSubmit={handleSubmit} className="space-y-4">
+                {/* 1. Transport requisitioner's Name */}
+                <div className="space-y-2">
+                  <Label htmlFor="requesterName">Transport Requisitioner's Name *</Label>
+                  <Input
+                    id="requesterName"
+                    placeholder="Full name"
+                    value={formData.requesterName}
+                    onChange={(e) => setFormData({ ...formData, requesterName: e.target.value })}
+                    required
+                  />
+                </div>
+
+                {/* 2. Position title and department */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="requesterPosition">Position Title *</Label>
+                    <Input
+                      id="requesterPosition"
+                      placeholder="e.g., Assistant Professor"
+                      value={formData.requesterPosition}
+                      onChange={(e) => setFormData({ ...formData, requesterPosition: e.target.value })}
+                      required
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="requesterDepartment">Department Name *</Label>
+                    <Input
+                      id="requesterDepartment"
+                      placeholder="e.g., CSE"
+                      value={formData.requesterDepartment}
+                      onChange={(e) => setFormData({ ...formData, requesterDepartment: e.target.value })}
+                      required
+                    />
+                  </div>
+                </div>
+
+                {/* 3. Mobile number */}
+                <div className="space-y-2">
+                  <Label htmlFor="mobileNumber">Mobile Number *</Label>
+                  <Input
+                    id="mobileNumber"
+                    placeholder="e.g., 01711-xxxxxx"
+                    value={formData.mobileNumber}
+                    onChange={(e) => setFormData({ ...formData, mobileNumber: e.target.value })}
+                    required
+                  />
+                </div>
+
+                {/* 4. Reason */}
+                <div className="space-y-2">
+                  <Label htmlFor="reason">Reason for Transport Usage *</Label>
+                  <Textarea
+                    id="reason"
+                    placeholder="Describe why the transport is needed"
+                    value={formData.reason}
+                    onChange={(e) => setFormData({ ...formData, reason: e.target.value })}
+                    rows={3}
+                    required
+                  />
+                </div>
+
+                {/* 5. Transport type and 6. Destination */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="transportType">Transport Type *</Label>
+                    <select
+                      id="transportType"
+                      className="w-full rounded-md border px-3 py-2"
+                      value={formData.transportType}
+                      onChange={(e) => setFormData({ ...formData, transportType: e.target.value })}
+                      required
+                    >
+                      <option value="">Select type</option>
+                      <option value="bus">Bus</option>
+                      <option value="van">Van</option>
+                      <option value="car">Car</option>
+                      <option value="ambulance">Ambulance</option>
+                      <option value="other">Other</option>
+                    </select>
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="destination">Destination *</Label>
+                    <Input
+                      id="destination"
+                      placeholder="e.g., Cox's Bazar, Foy's Lake"
+                      value={formData.destination}
+                      onChange={(e) => setFormData({ ...formData, destination: e.target.value })}
+                      required
+                    />
+                  </div>
+                </div>
+
+                {/* 7. Duration and 8. Memorial number */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="duration">How long is asked for requisition (Duration) *</Label>
+                    <Input
+                      id="duration"
+                      placeholder="e.g., 1 day, 6 hours"
+                      value={formData.duration}
+                      onChange={(e) => setFormData({ ...formData, duration: e.target.value })}
+                      required
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="memorialNumber">Memo / Reference Number *</Label>
+                    <Input
+                      id="memorialNumber"
+                      placeholder="Reference number"
+                      value={formData.memorialNumber}
+                      onChange={(e) => setFormData({ ...formData, memorialNumber: e.target.value })}
+                      required
+                    />
+                  </div>
+                </div>
+
+                {/* 9. Transport starting place */}
+                <div className="space-y-2">
+                  <Label htmlFor="startingPlace">Transport Starting Place *</Label>
+                  <Input
+                    id="startingPlace"
+                    placeholder="e.g., CUET Main Gate"
+                    value={formData.startingPlace}
+                    onChange={(e) => setFormData({ ...formData, startingPlace: e.target.value })}
+                    required
+                  />
+                </div>
+
+                {/* 10. Date of requisition and time */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="requestDate">Date of Requisition *</Label>
+                    <Input
+                      id="requestDate"
+                      type="date"
+                      value={formData.requestDate}
+                      onChange={(e) => setFormData({ ...formData, requestDate: e.target.value })}
+                      required
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="requestTime">Time of Requisition *</Label>
+                    <Input
+                      id="requestTime"
+                      type="time"
+                      value={formData.requestTime}
+                      onChange={(e) => setFormData({ ...formData, requestTime: e.target.value })}
+                      required
+                    />
+                  </div>
+                </div>
+
+                {/* Keep other trip fields below */}
                 <div className="space-y-2">
                   <Label htmlFor="purpose">Purpose / Event Name *</Label>
                   <Input
@@ -174,10 +361,10 @@ const RequestBus = () => {
                     required
                   />
                 </div>
-                
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="date">Date *</Label>
+                    <Label htmlFor="date">Trip Date *</Label>
                     <Input
                       id="date"
                       type="date"
@@ -187,6 +374,7 @@ const RequestBus = () => {
                       required
                     />
                   </div>
+
                   <div className="space-y-2">
                     <Label htmlFor="expectedPassengers">Expected Passengers *</Label>
                     <Input
@@ -223,28 +411,6 @@ const RequestBus = () => {
                       required
                     />
                   </div>
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="pickupLocation">Pickup Location *</Label>
-                  <Input
-                    id="pickupLocation"
-                    placeholder="e.g., CUET Main Gate"
-                    value={formData.pickupLocation}
-                    onChange={(e) => setFormData({ ...formData, pickupLocation: e.target.value })}
-                    required
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="destination">Destination *</Label>
-                  <Input
-                    id="destination"
-                    placeholder="e.g., Cox's Bazar, Foy's Lake"
-                    value={formData.destination}
-                    onChange={(e) => setFormData({ ...formData, destination: e.target.value })}
-                    required
-                  />
                 </div>
 
                 <div className="flex justify-end gap-3 pt-2">

@@ -434,11 +434,19 @@ const AdminBusRequests = () => {
                   <div className="grid grid-cols-2 gap-2 text-sm">
                     <p><span className="text-muted-foreground">Requester:</span> {selectedRequest.requesterName}</p>
                     <p><span className="text-muted-foreground">Role:</span> {selectedRequest.requesterRole}</p>
+                    <p><span className="text-muted-foreground">Position:</span> {selectedRequest.requesterPosition || '-'}</p>
+                    <p><span className="text-muted-foreground">Department:</span> {selectedRequest.requesterDepartment || '-'}</p>
+                    <p><span className="text-muted-foreground">Mobile:</span> {selectedRequest.mobileNumber || '-'}</p>
+                    <p><span className="text-muted-foreground">Transport Type:</span> {selectedRequest.transportType || '-'}</p>
                     <p><span className="text-muted-foreground">Date:</span> {formatDate(selectedRequest.date)}</p>
                     <p><span className="text-muted-foreground">Time:</span> {formatTime(selectedRequest.startTime)} - {formatTime(selectedRequest.endTime)}</p>
-                    <p><span className="text-muted-foreground">Passengers:</span> {selectedRequest.expectedPassengers}</p>
-                    <p><span className="text-muted-foreground">From:</span> {selectedRequest.pickupLocation}</p>
+                    <p><span className="text-muted-foreground">Duration:</span> {selectedRequest.duration || '-'}</p>
+                    <p><span className="text-muted-foreground">Memo/Ref:</span> {selectedRequest.memorialNumber || '-'}</p>
+                    <p><span className="text-muted-foreground">From:</span> {selectedRequest.startingPlace}</p>
                     <p className="col-span-2"><span className="text-muted-foreground">To:</span> {selectedRequest.destination}</p>
+                    <p className="col-span-2"><span className="text-muted-foreground">Reason:</span> {selectedRequest.reason || '-'}</p>
+                    <p><span className="text-muted-foreground">Request Date:</span> {selectedRequest.requestDate || '-'}</p>
+                    <p><span className="text-muted-foreground">Request Time:</span> {selectedRequest.requestTime || '-'}</p>
                   </div>
                 </div>
 
